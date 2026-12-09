@@ -99,6 +99,9 @@ fun OfflineShortsScreen() {
                     permissionMissing = true
                     error = "Video access changed. Allow access again to continue."
                 }
+                MediaStoreVideoResult.Failed -> {
+                    error = "Couldn't load videos. Tap to retry."
+                }
             }
             loading = false
         }
@@ -256,6 +259,19 @@ fun OfflineShortsScreen() {
         }
         if (loading && videos.isNotEmpty()) {
             Text("LOADING MORE", color = Color.White, fontSize = 9.sp, modifier = Modifier.align(Alignment.TopEnd).padding(16.dp))
+        }
+        if (error != null && videos.isNotEmpty()) {
+            Text(
+                error ?: "Couldn't load videos. Tap to retry.",
+                color = Color.White,
+                fontSize = 12.sp,
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(top = 52.dp, start = 20.dp, end = 20.dp)
+                    .background(Color(0xCC29232D), CircleShape)
+                    .clickable { loadPage(cursor) }
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
+            )
         }
     }
 
