@@ -46,3 +46,13 @@ Then run the same test/lint/assemble tasks with `./gradlew` (Linux/macOS) or `gr
 ## Release gate
 
 A green CI build is necessary but not sufficient. Before production release, complete the licence/SBOM and vulnerability review, inspect lint findings, test permission flows and playback on Android 12 and newer, run the documented Infinix X663 regression/performance plan, and configure app icon, signing, privacy policy and store metadata. CI only builds a debug APK; it does not create a signed release APK.
+
+## CI SDK package correction — 9 December 2026
+
+Android 17 API 37 uses the versioned SDK platform package path
+`platforms;android-37.0`, not `platforms;android-37`.
+The CI workflow includes preview channels when installing this platform.
+AGP 9.5.0 uses Build Tools 36.0.0 by default.
+
+The first push-triggered CI run failed at SDK package installation.
+Gradle, JUnit, lint and APK assembly had not run at that point.

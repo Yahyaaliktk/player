@@ -64,3 +64,10 @@ Run on the target Infinix X663 / Android 12 and at least one Android 13 and Andr
 ## Explicit release decision
 
 Do not publish this snapshot as a production APK. It is a useful source foundation, but a reproducible Gradle build, dependency/licence review, Android runtime testing, accessibility review, and target-device performance evidence are still required.
+
+## CI attempt 1 — 9 December 2026
+
+- GitHub Actions successfully checked out the source and installed JDK 17.
+- The run failed before Gradle because CI requested the incorrect SDK package `platforms;android-37`.
+- The workflow now requests `platforms;android-37.0` with preview channels enabled.
+- No successful Gradle build, JUnit, lint, APK or device test is claimed yet.
